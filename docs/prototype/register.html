@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký · Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth">
+    <aside class="brand-panel">
+      <div class="brand">
+        <span class="logo">N</span>
+        <span class="name">NhânSự<small>Quản lý nhân viên</small></span>
+      </div>
+      <div class="pitch">
+        <h2>Tạo tài khoản admin và bắt đầu trong vài phút.</h2>
+        <p>Mỗi công ty một không gian quản lý riêng. Tạo tài khoản để thiết lập phòng ban và đưa nhân sự vào hệ thống.</p>
+        <ul class="points">
+          <li><span class="tick">✓</span> Thiết lập phòng ban tùy ý</li>
+          <li><span class="tick">✓</span> Mời thêm admin quản trị</li>
+          <li><span class="tick">✓</span> Dữ liệu lưu an toàn, có kiểm soát truy cập</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="form-panel">
+      <div class="form-card">
+        <div class="head">
+          <h1>Đăng ký admin</h1>
+          <p>Tạo tài khoản quản trị cho công ty của bạn.</p>
+        </div>
+
+        <form class="form" onsubmit="event.preventDefault(); window.location.href='login.html';">
+          <div class="field">
+            <label>Họ tên <span class="req">*</span></label>
+            <input class="control" type="text" placeholder="Nguyễn Văn A" required />
+          </div>
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input class="control" type="email" placeholder="admin@congty.vn" required />
+            <span class="hint">Email dùng để đăng nhập, phải là duy nhất.</span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Mật khẩu <span class="req">*</span></label>
+              <input class="control" type="password" placeholder="Tối thiểu 8 ký tự" required />
+            </div>
+            <div class="field">
+              <label>Nhập lại mật khẩu <span class="req">*</span></label>
+              <input class="control" type="password" placeholder="••••••••" required />
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" required /> Tôi đồng ý với Điều khoản &amp; Chính sách bảo mật</label>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Tạo tài khoản</button>
+        </form>
+
+        <p class="alt">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

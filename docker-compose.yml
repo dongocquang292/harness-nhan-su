@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: qlns-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: hr
+      MYSQL_USER: hr
+      MYSQL_PASSWORD: hr_pass
+      MYSQL_ROOT_PASSWORD: hr_root_pass
+    ports:
+      # Cổng host có thể override qua DB_PORT trong .env (vd 3307) nếu 3306 bị chiếm.
+      # Cổng trong container luôn là 3306.
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - qlns_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "hr", "-phr_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  qlns_mysql_data:

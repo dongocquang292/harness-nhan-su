@@ -1,0 +1,25 @@
+{
+  "name": "quan-ly-nhan-su",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Trang quản lý nhân viên — monorepo npm workspaces (NestJS + React).",
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev --workspace=apps/api\" \"npm:dev --workspace=apps/web\"",
+    "check": "npm run check --workspace=apps/api && npm run check --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/api && npm run lint --workspace=apps/web",
+    "test": "npm run test --workspace=apps/api && npm run test --workspace=apps/web",
+    "build": "npm run build --workspace=apps/api && npm run build --workspace=apps/web",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "migration:run": "npm run migration:run --workspace=apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

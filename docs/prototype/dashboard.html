@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan · Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">N</span>
+        <span class="name">NhânSự<small>Quản lý nhân viên</small></span>
+      </div>
+      <nav class="nav">
+        <span class="group-label">Quản lý</span>
+        <a href="dashboard.html" class="active"><span class="ico">▦</span> Tổng quan</a>
+        <a href="employees.html"><span class="ico">☰</span> Nhân viên</a>
+        <a href="departments.html"><span class="ico">▥</span> Phòng ban</a>
+      </nav>
+      <div class="userbox">
+        <span class="avatar sm av-1">AD</span>
+        <div class="meta"><b>Admin</b><span>admin@congty.vn</span></div>
+      </div>
+      <a href="login.html" class="btn btn-ghost btn-sm" style="margin:0 12px 14px;">Đăng xuất</a>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="page-title">
+          <h1>Tổng quan</h1>
+          <p>Bức tranh nhanh về nhân sự &amp; phòng ban.</p>
+        </div>
+        <div class="spacer"></div>
+        <a href="employees.html" class="btn btn-primary"><span class="ico">＋</span> Thêm nhân viên</a>
+      </header>
+
+      <div class="content">
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-ico indigo">☰</div>
+            <div class="stat-val">128</div>
+            <div class="stat-label">Tổng nhân viên</div>
+            <div class="stat-trend up">▲ 6 mới trong tháng</div>
+          </div>
+          <div class="stat">
+            <div class="stat-ico blue">▥</div>
+            <div class="stat-val">6</div>
+            <div class="stat-label">Phòng ban</div>
+            <div class="stat-trend">Kỹ thuật là lớn nhất</div>
+          </div>
+          <div class="stat">
+            <div class="stat-ico green">₫</div>
+            <div class="stat-val">18,4 tr</div>
+            <div class="stat-label">Lương trung bình</div>
+            <div class="stat-trend up">▲ 3,2% so với quý trước</div>
+          </div>
+          <div class="stat">
+            <div class="stat-ico amber">◷</div>
+            <div class="stat-val">2,36 tỷ</div>
+            <div class="stat-label">Quỹ lương / tháng</div>
+            <div class="stat-trend">128 nhân viên</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:16px;">
+          <!-- Recent employees -->
+          <section class="card">
+            <div class="card-head">
+              <h3>Nhân viên mới nhất</h3>
+              <div class="spacer"></div>
+              <a href="employees.html" class="link">Xem tất cả →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr><th>Nhân viên</th><th>Phòng ban</th><th>Ngày vào làm</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="person"><span class="avatar av-2">TH</span><div class="meta"><b>Trần Thu Hà</b><span>ha.tran@congty.vn</span></div></div></td>
+                    <td><span class="badge dept">Kế toán</span></td>
+                    <td class="muted">24/06/2026</td>
+                  </tr>
+                  <tr>
+                    <td><div class="person"><span class="avatar av-4">LM</span><div class="meta"><b>Lê Minh</b><span>minh.le@congty.vn</span></div></div></td>
+                    <td><span class="badge blue">Kỹ thuật</span></td>
+                    <td class="muted">21/06/2026</td>
+                  </tr>
+                  <tr>
+                    <td><div class="person"><span class="avatar av-3">PQ</span><div class="meta"><b>Phạm Quân</b><span>quan.pham@congty.vn</span></div></div></td>
+                    <td><span class="badge green">Kinh doanh</span></td>
+                    <td class="muted">18/06/2026</td>
+                  </tr>
+                  <tr>
+                    <td><div class="person"><span class="avatar av-5">VA</span><div class="meta"><b>Vũ Vân Anh</b><span>anh.vu@congty.vn</span></div></div></td>
+                    <td><span class="badge amber">Nhân sự</span></td>
+                    <td class="muted">15/06/2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Department distribution -->
+          <section class="card">
+            <div class="card-head"><h3>Phân bố theo phòng ban</h3></div>
+            <div class="card-body">
+              <div class="bar-list">
+                <div class="bar-item"><div class="bar-top"><b>Kỹ thuật</b><span class="muted">42</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+                <div class="bar-item"><div class="bar-top"><b>Kinh doanh</b><span class="muted">31</span></div><div class="bar-track"><div class="bar-fill" style="width:74%"></div></div></div>
+                <div class="bar-item"><div class="bar-top"><b>Kế toán</b><span class="muted">18</span></div><div class="bar-track"><div class="bar-fill" style="width:43%"></div></div></div>
+                <div class="bar-item"><div class="bar-top"><b>Nhân sự</b><span class="muted">14</span></div><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div></div>
+                <div class="bar-item"><div class="bar-top"><b>Marketing</b><span class="muted">13</span></div><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div></div>
+                <div class="bar-item"><div class="bar-top"><b>Hành chính</b><span class="muted">10</span></div><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

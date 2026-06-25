@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhân viên · Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">N</span>
+        <span class="name">NhânSự<small>Quản lý nhân viên</small></span>
+      </div>
+      <nav class="nav">
+        <span class="group-label">Quản lý</span>
+        <a href="dashboard.html"><span class="ico">▦</span> Tổng quan</a>
+        <a href="employees.html" class="active"><span class="ico">☰</span> Nhân viên</a>
+        <a href="departments.html"><span class="ico">▥</span> Phòng ban</a>
+      </nav>
+      <div class="userbox">
+        <span class="avatar sm av-1">AD</span>
+        <div class="meta"><b>Admin</b><span>admin@congty.vn</span></div>
+      </div>
+      <a href="login.html" class="btn btn-ghost btn-sm" style="margin:0 12px 14px;">Đăng xuất</a>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="page-title">
+          <h1>Nhân viên</h1>
+          <p>Quản lý toàn bộ nhân sự theo phòng ban.</p>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" data-open="employee-modal"><span class="ico">＋</span> Thêm nhân viên</button>
+      </header>
+
+      <div class="content">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="search">
+            <span class="ico">⌕</span>
+            <input type="text" placeholder="Tìm theo tên, email, chức vụ…" />
+          </div>
+          <select class="control" style="max-width:200px;">
+            <option>Tất cả phòng ban</option>
+            <option>Kỹ thuật</option>
+            <option>Kinh doanh</option>
+            <option>Kế toán</option>
+            <option>Nhân sự</option>
+            <option>Marketing</option>
+            <option>Hành chính</option>
+          </select>
+          <div class="spacer"></div>
+          <span class="badge gray no-dot">128 nhân viên</span>
+        </div>
+
+        <!-- Table -->
+        <section class="card">
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Nhân viên</th>
+                  <th>Chức vụ</th>
+                  <th>Phòng ban</th>
+                  <th>Ngày vào làm</th>
+                  <th class="num">Lương</th>
+                  <th class="actions">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="person"><span class="avatar av-1">NA</span><div class="meta"><b>Nguyễn Văn An</b><span>an.nguyen@congty.vn</span></div></div></td>
+                  <td>Trưởng nhóm</td>
+                  <td><span class="badge blue">Kỹ thuật</span></td>
+                  <td class="muted">12/01/2023</td>
+                  <td class="num">32.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="employee-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="delete-modal">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="person"><span class="avatar av-2">TH</span><div class="meta"><b>Trần Thu Hà</b><span>ha.tran@congty.vn</span></div></div></td>
+                  <td>Kế toán viên</td>
+                  <td><span class="badge dept">Kế toán</span></td>
+                  <td class="muted">24/06/2026</td>
+                  <td class="num">15.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="employee-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="delete-modal">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="person"><span class="avatar av-4">LM</span><div class="meta"><b>Lê Minh</b><span>minh.le@congty.vn</span></div></div></td>
+                  <td>Kỹ sư phần mềm</td>
+                  <td><span class="badge blue">Kỹ thuật</span></td>
+                  <td class="muted">21/06/2026</td>
+                  <td class="num">24.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="employee-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="delete-modal">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="person"><span class="avatar av-3">PQ</span><div class="meta"><b>Phạm Quân</b><span>quan.pham@congty.vn</span></div></div></td>
+                  <td>Nhân viên kinh doanh</td>
+                  <td><span class="badge green">Kinh doanh</span></td>
+                  <td class="muted">18/06/2026</td>
+                  <td class="num">14.500.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="employee-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="delete-modal">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="person"><span class="avatar av-5">VA</span><div class="meta"><b>Vũ Vân Anh</b><span>anh.vu@congty.vn</span></div></div></td>
+                  <td>Chuyên viên nhân sự</td>
+                  <td><span class="badge amber">Nhân sự</span></td>
+                  <td class="muted">15/06/2026</td>
+                  <td class="num">16.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="employee-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="delete-modal">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="person"><span class="avatar av-6">ĐH</span><div class="meta"><b>Đỗ Hoàng</b><span>hoang.do@congty.vn</span></div></div></td>
+                  <td>Trưởng phòng</td>
+                  <td><span class="badge gray">Marketing</span></td>
+                  <td class="muted">03/03/2024</td>
+                  <td class="num">28.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="employee-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="delete-modal">Xóa</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <span style="margin-right:auto;">Hiển thị 1–6 trong 128</span>
+            <span class="pg">‹</span>
+            <span class="pg active">1</span>
+            <span class="pg">2</span>
+            <span class="pg">3</span>
+            <span class="pg">…</span>
+            <span class="pg">22</span>
+            <span class="pg">›</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Modal: Thêm / Sửa nhân viên ============ -->
+  <div class="modal-overlay" id="employee-modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3>Thêm nhân viên</h3>
+          <p>Điền thông tin nhân viên. Trường có dấu * là bắt buộc.</p>
+        </div>
+        <button class="x" data-close="employee-modal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <form class="form" id="employee-form" onsubmit="event.preventDefault(); window.toast('Đã lưu nhân viên.'); document.getElementById('employee-modal').style.display='none';">
+          <div class="field">
+            <label>Họ tên <span class="req">*</span></label>
+            <input class="control" type="text" placeholder="Nguyễn Văn An" required />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Email <span class="req">*</span></label>
+              <input class="control" type="email" placeholder="an.nguyen@congty.vn" required />
+              <span class="hint">Phải là duy nhất.</span>
+            </div>
+            <div class="field">
+              <label>Chức vụ <span class="req">*</span></label>
+              <input class="control" type="text" placeholder="Nhân viên / Trưởng nhóm" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Phòng ban <span class="req">*</span></label>
+              <select class="control" required>
+                <option value="" disabled selected>-- Chọn phòng ban --</option>
+                <option>Kỹ thuật</option>
+                <option>Kinh doanh</option>
+                <option>Kế toán</option>
+                <option>Nhân sự</option>
+                <option>Marketing</option>
+                <option>Hành chính</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ngày vào làm <span class="req">*</span></label>
+              <input class="control" type="date" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>Lương <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="control" type="number" min="1" step="100000" placeholder="15000000" required />
+              <span class="suffix">VND</span>
+            </div>
+            <span class="hint">Số dương; hiển thị dạng tiền tệ trong danh sách.</span>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="employee-modal">Hủy</button>
+        <button class="btn btn-primary" type="submit" form="employee-form">Lưu nhân viên</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Modal: Xác nhận xóa ============ -->
+  <div class="modal-overlay" id="delete-modal" style="display:none;">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <h3>Xóa nhân viên?</h3>
+          <p>Hành động này không thể hoàn tác.</p>
+        </div>
+        <button class="x" data-close="delete-modal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert error">Bạn sắp xóa <b style="margin:0 4px;">Nguyễn Văn An</b> khỏi danh sách nhân viên.</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="delete-modal">Hủy</button>
+        <button class="btn btn-danger" onclick="window.toast('Đã xóa nhân viên.','error'); document.getElementById('delete-modal').style.display='none';">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

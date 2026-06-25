@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập · Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth">
+    <!-- Brand panel -->
+    <aside class="brand-panel">
+      <div class="brand">
+        <span class="logo">N</span>
+        <span class="name">NhânSự<small>Quản lý nhân viên</small></span>
+      </div>
+      <div class="pitch">
+        <h2>Quản lý nhân viên &amp; phòng ban gọn gàng trong một nơi.</h2>
+        <p>Đăng nhập để thêm, sửa, sắp xếp nhân sự theo phòng ban và theo dõi quỹ lương — nhanh, rõ ràng, đáng tin.</p>
+        <ul class="points">
+          <li><span class="tick">✓</span> CRUD nhân viên với phân quyền admin</li>
+          <li><span class="tick">✓</span> Phân nhóm theo phòng ban &amp; chức vụ</li>
+          <li><span class="tick">✓</span> Thống kê quỹ lương theo thời gian thực</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Form panel -->
+    <main class="form-panel">
+      <div class="form-card">
+        <div class="head">
+          <h1>Đăng nhập</h1>
+          <p>Chào mừng trở lại 👋 Nhập thông tin admin để tiếp tục.</p>
+        </div>
+
+        <form class="form" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input class="control" type="email" placeholder="admin@congty.vn" value="admin@congty.vn" required />
+          </div>
+          <div class="field">
+            <label>Mật khẩu <span class="req">*</span></label>
+            <input class="control" type="password" placeholder="••••••••" value="password" required />
+          </div>
+          <div class="row-between">
+            <label class="check"><input type="checkbox" checked /> Ghi nhớ đăng nhập</label>
+            <a href="#" class="link">Quên mật khẩu?</a>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Đăng nhập</button>
+        </form>
+
+        <p class="alt">Chưa có tài khoản? <a href="register.html">Đăng ký admin</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

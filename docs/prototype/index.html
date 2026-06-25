@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototype · Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="content" style="max-width:880px; margin:0 auto; padding:48px 24px;">
+    <div class="brand" style="margin-bottom:18px;">
+      <span class="logo">N</span>
+      <span class="name">NhânSự<small>Prototype giao diện</small></span>
+    </div>
+    <h1 style="font-size:30px;">Prototype — nguồn sự thật về giao diện</h1>
+    <p class="muted" style="font-size:15px; max-width:60ch; margin-top:10px;">
+      Đây là bản dựng HTML/CSS tĩnh mô tả <b>giao diện mục tiêu</b> cho <code>apps/web</code>.
+      Frontend phải bám sát layout, design tokens (màu/spacing/radius/shadow) và các thành phần ở đây.
+    </p>
+
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr); margin-top:28px;">
+      <a class="stat" href="login.html"><div class="stat-ico indigo">→</div><div class="stat-val" style="font-size:18px;">Đăng nhập</div><div class="stat-label">login.html</div></a>
+      <a class="stat" href="register.html"><div class="stat-ico blue">→</div><div class="stat-val" style="font-size:18px;">Đăng ký</div><div class="stat-label">register.html</div></a>
+      <a class="stat" href="dashboard.html"><div class="stat-ico green">→</div><div class="stat-val" style="font-size:18px;">Tổng quan</div><div class="stat-label">dashboard.html</div></a>
+      <a class="stat" href="employees.html"><div class="stat-ico amber">→</div><div class="stat-val" style="font-size:18px;">Nhân viên (CRUD)</div><div class="stat-label">employees.html</div></a>
+      <a class="stat" href="departments.html"><div class="stat-ico indigo">→</div><div class="stat-val" style="font-size:18px;">Phòng ban</div><div class="stat-label">departments.html</div></a>
+    </div>
+
+    <p class="muted" style="margin-top:24px; font-size:13.5px;">
+      Mở bằng cách double-click hoặc <code>open docs/prototype/index.html</code>. Tokens &amp; component dùng chung ở <code>styles.css</code>.
+    </p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

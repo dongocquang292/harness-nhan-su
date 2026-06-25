@@ -1,0 +1,79 @@
+{
+  "project": "quan-ly-nhan-su",
+  "description": "Trang quản lý nhân viên: CRUD nhân viên theo phòng ban, auth admin. Một feature active tại một thời điểm; tôn trọng DAG dependencies.",
+  "statusLegend": ["not-started", "in-progress", "done", "blocked"],
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "Project setup",
+      "description": "Khởi tạo monorepo npm workspaces (apps/api, apps/web), cài deps, docker MySQL chạy. init.sh xanh từ checkout sạch.",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-002",
+      "name": "Kết nối DB + cấu hình TypeORM",
+      "description": "Cấu hình TypeORM DataSource đọc env (DB_HOST/PORT/USER/PASS/NAME), kết nối MySQL 8 thành công, sẵn sàng cho migration.",
+      "dependencies": ["feat-001"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-003",
+      "name": "Entity PhongBan + migration",
+      "description": "Entity PhongBan (Department) và migration tạo bảng phong_ban.",
+      "dependencies": ["feat-002"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-004",
+      "name": "Entity NhanVien + quan hệ + migration",
+      "description": "Entity NhanVien (Employee) với quan hệ ManyToOne tới PhongBan; migration tạo bảng nhan_vien và khóa ngoại.",
+      "dependencies": ["feat-003"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-005",
+      "name": "API CRUD Nhân viên",
+      "description": "NestJS module nhan-vien: controller + service + DTO + validation (class-validator). Đầy đủ list/get/create/update/delete.",
+      "dependencies": ["feat-004"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-006",
+      "name": "Auth JWT",
+      "description": "Đăng nhập admin, phát JWT, guard bảo vệ các route ghi (create/update/delete).",
+      "dependencies": ["feat-005"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-007",
+      "name": "Frontend React danh sách + form",
+      "description": "React + Vite: hiện thực hóa giao diện theo prototype docs/prototype/ (app-shell sidebar + topbar, bảng nhân viên có avatar/badge/lương VND, modal Thêm/Sửa, trang đăng nhập/đăng ký). Gọi API CRUD. UI phải nhìn TƯƠNG ĐƯƠNG prototype — không phải HTML thô không style.",
+      "dependencies": ["feat-005"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-008",
+      "name": "Kiểm thử E2E",
+      "description": "E2E: đăng nhập admin, tạo nhân viên qua form, kiểm tra hiển thị trong danh sách. Lưu bằng chứng.",
+      "dependencies": ["feat-006", "feat-007"],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-009",
+      "name": "Dọn dẹp & handoff",
+      "description": "Cập nhật progress.md, feature_list.json, session-handoff.md; đảm bảo clean state, init.sh xanh.",
+      "dependencies": ["feat-008"],
+      "status": "not-started",
+      "evidence": ""
+    }
+  ]
+}

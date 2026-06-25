@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng ban · Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">N</span>
+        <span class="name">NhânSự<small>Quản lý nhân viên</small></span>
+      </div>
+      <nav class="nav">
+        <span class="group-label">Quản lý</span>
+        <a href="dashboard.html"><span class="ico">▦</span> Tổng quan</a>
+        <a href="employees.html"><span class="ico">☰</span> Nhân viên</a>
+        <a href="departments.html" class="active"><span class="ico">▥</span> Phòng ban</a>
+      </nav>
+      <div class="userbox">
+        <span class="avatar sm av-1">AD</span>
+        <div class="meta"><b>Admin</b><span>admin@congty.vn</span></div>
+      </div>
+      <a href="login.html" class="btn btn-ghost btn-sm" style="margin:0 12px 14px;">Đăng xuất</a>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="page-title">
+          <h1>Phòng ban</h1>
+          <p>Tổ chức nhân sự theo phòng ban.</p>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" data-open="dept-modal"><span class="ico">＋</span> Thêm phòng ban</button>
+      </header>
+
+      <div class="content">
+        <section class="card">
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Phòng ban</th>
+                  <th class="num">Số nhân viên</th>
+                  <th class="num">Quỹ lương / tháng</th>
+                  <th class="actions">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge blue">Kỹ thuật</span></td>
+                  <td class="num">42</td>
+                  <td class="num">920.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="dept-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="dept-delete">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge green">Kinh doanh</span></td>
+                  <td class="num">31</td>
+                  <td class="num">480.500.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="dept-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="dept-delete">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge dept">Kế toán</span></td>
+                  <td class="num">18</td>
+                  <td class="num">288.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="dept-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="dept-delete">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge amber">Nhân sự</span></td>
+                  <td class="num">14</td>
+                  <td class="num">210.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="dept-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="dept-delete">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge gray">Marketing</span></td>
+                  <td class="num">13</td>
+                  <td class="num">221.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="dept-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="dept-delete">Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge gray">Hành chính</span></td>
+                  <td class="num">10</td>
+                  <td class="num">140.000.000 ₫</td>
+                  <td class="actions">
+                    <button class="btn btn-ghost btn-sm" data-open="dept-modal">Sửa</button>
+                    <button class="btn btn-danger btn-sm" data-open="dept-delete">Xóa</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Thêm / Sửa phòng ban -->
+  <div class="modal-overlay" id="dept-modal" style="display:none;">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <h3>Thêm phòng ban</h3>
+          <p>Tên phòng ban phải là duy nhất.</p>
+        </div>
+        <button class="x" data-close="dept-modal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <form class="form" id="dept-form" onsubmit="event.preventDefault(); window.toast('Đã lưu phòng ban.'); document.getElementById('dept-modal').style.display='none';">
+          <div class="field">
+            <label>Tên phòng ban <span class="req">*</span></label>
+            <input class="control" type="text" placeholder="VD: Kế toán, Kỹ thuật" required />
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="dept-modal">Hủy</button>
+        <button class="btn btn-primary" type="submit" form="dept-form">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Xóa phòng ban -->
+  <div class="modal-overlay" id="dept-delete" style="display:none;">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <h3>Xóa phòng ban?</h3>
+          <p>Hành động này không thể hoàn tác.</p>
+        </div>
+        <button class="x" data-close="dept-delete" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert error">Không thể xóa phòng ban còn nhân viên trực thuộc. Hãy chuyển nhân viên sang phòng ban khác trước.</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="dept-delete">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
